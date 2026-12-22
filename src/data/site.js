@@ -1,3 +1,4 @@
+import { imagesBase } from "../utils/images.js";
 export const brand = "Quốc Bảo Hyundai Ngọc Phát";
 export const phone = "0964240404";
 export const displayPhone = "0964 240 404";
@@ -7,7 +8,7 @@ export const facebookUrl = "https://www.facebook.com/profile.php?id=615970616690
 export const facebookLink =
   facebookUrl ||
   "https://www.facebook.com/profile.php?id=61595055495121" + encodeURIComponent(brand);
-export const advisorPhoto = "/images/advisor.webp";
+export const advisorPhoto = imagesBase + "advisor.webp";
 export const isIllustration = true;
 export const needs = [
   "Tư vấn chọn xe",

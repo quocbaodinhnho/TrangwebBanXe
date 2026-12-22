@@ -1,3 +1,4 @@
+import { imagesBase } from "../utils/images.js";
 import { useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -15,7 +16,7 @@ export default function Hero({ consult, detail }) {
     loaded(false);
     set((n) => (n + dir + 3) % 3);
   };
-  const src = "/images/" + car.id;
+  const src = imagesBase + car.id;
   return (
     <section
       className="hero"

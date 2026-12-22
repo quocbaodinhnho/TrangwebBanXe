@@ -1,3 +1,4 @@
+import { imagesBase } from "../utils/images.js";
 // Giá theo VND. null = chưa xác nhận, không tự suy ra từ giá khởi điểm.
 // start: mức khởi điểm cả dòng trên trang HTV, snapshot tháng 10/2026.
 // versions: tên phiên bản => giá riêng. Nguồn và mốc giá ở cuối file.
@@ -202,7 +203,7 @@ export const cars = [
   },
 ];
 export const baseVersion = (car) => Object.keys(car.versions)[0];
-export const imagePath = (car) => "/images/" + car.id + ".webp";
+export const imagePath = (car) => imagesBase + car.id + ".webp";
 export const priceSources = {
   starting: "https://lead.hyundai.thanhcong.vn/",
   dealer: "https://hyundaingocphat.com/product/bang_gia",

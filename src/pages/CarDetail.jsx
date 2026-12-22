@@ -1,3 +1,4 @@
+import { imagesBase } from "../utils/images.js";
 import { useState, useRef } from "react";
 import { ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import { imagePath, baseVersion, priceSources } from "../data/cars";
@@ -7,7 +8,7 @@ import LeadForm from "../components/LeadForm";
 function Gallery({ car }) {
   const images = [
     imagePath(car),
-    ...car.images.map((id) => "/images/gallery/" + id + ".webp"),
+    ...car.images.map((id) => imagesBase + "gallery/" + id + ".webp"),
   ];
   const [i, choose] = useState(0),
     [open, show] = useState(false);
