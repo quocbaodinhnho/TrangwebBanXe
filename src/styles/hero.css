@@ -1,0 +1,362 @@
+.hero {
+  min-height: 680px;
+  height: 100vh;
+  height: 100svh;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #08090b;
+  color: white;
+}
+.wall,
+.hero:after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.wall {
+  display: flex;
+  align-items: center;
+}
+.wall img {
+  width: 100%;
+  height: min(100%, 50vw);
+  object-fit: cover;
+  object-position: 47% 50%;
+  mask-image: linear-gradient(transparent, #000 13%, #000 84%, transparent);
+}
+.wall img.car-in {
+  animation: drive 1.18s cubic-bezier(0.18, 0.68, 0.25, 1);
+}
+@keyframes drive {
+  from {
+    opacity: 0.12;
+    transform: translateX(2.2%) scale(1.045);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.hero:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #06070abe, #06070a62 31%, transparent 46%),
+    linear-gradient(
+      0deg,
+      #060709a3,
+      transparent 24%,
+      transparent 80%,
+      #05060765
+    );
+}
+.loading {
+  position: absolute;
+  top: 0;
+  height: 2px;
+  background: var(--red);
+  animation: load 2s ease-out forwards;
+}
+.hero-inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.headline {
+  font-size: clamp(3.75rem, min(5.86vw, 10.6vh), 7.5rem);
+  line-height: 1.04;
+  font-weight: 795;
+  letter-spacing: -0.047em;
+}
+.headline div {
+  overflow: hidden;
+  padding: 0.17em 0;
+  margin: -0.17em 0;
+}
+.headline span {
+  display: block;
+}
+.headline div:last-child {
+  color: #f02639;
+}
+.intro {
+  padding-top: 14px;
+}
+.intro p {
+  margin-top: 22px;
+  font-size: clamp(1.02rem, 1.27vw, 1.38rem);
+  max-width: 23em;
+  color: #eceef2;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.intro .red {
+  box-shadow: 0 7px 25px #f5001c26;
+}
+.slider-controls {
+  position: absolute;
+  bottom: 6%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.step,
+.track,
+.scroll {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.step button {
+  width: 45px;
+  height: 45px;
+  border: 1px solid #ffffff61;
+  background: #ffffff07;
+}
+.step button:hover {
+  background: white;
+  color: var(--ink);
+}
+.track {
+  margin-left: 14px;
+  font-size: 0.87rem;
+  color: #b9bac0;
+  font-variant-numeric: tabular-nums;
+}
+.track b {
+  font-size: 1.03rem;
+  color: white;
+  font-weight: 620;
+}
+.track span {
+  display: block;
+  width: clamp(70px, 8vw, 150px);
+  height: 2px;
+  background: #ffffff4a;
+}
+.track i {
+  display: block;
+  background: #fc273a;
+  height: 100%;
+  transition: width 0.45s;
+}
+.scroll {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.73rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d3d4d8;
+}
+.scroll svg {
+  animation: scroll 2s infinite;
+}
+@keyframes scroll {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.model {
+  padding-right: 18px;
+  border-right: 3px solid var(--red);
+  text-align: right;
+  line-height: 1.25;
+}
+.model span {
+  font-size: 1.16rem;
+  font-weight: 660;
+  display: block;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.model small {
+  display: block;
+  margin-top: 6px;
+  color: #d5d6d9;
+  font-size: 0.87rem;
+}
+.model:hover {
+  transform: translateX(-4px);
+}
+@media (min-aspect-ratio: 2/1) {
+  .hero {
+    min-height: 44vw;
+  }
+  .wall img {
+    object-position: 50% 59%;
+  }
+}
+@media (min-width: 851px) and (max-width: 1150px) {
+  .hero .btn {
+    padding-inline: 16px;
+    font-size: 0.875rem;
+  }
+  .hero-inner {
+    width: 90%;
+  }
+  .headline {
+    font-size: 5.9vw;
+  }
+  .intro p {
+    max-width: 19em;
+  }
+  .hero .actions {
+    gap: 9px;
+  }
+}
+@media (max-width: 850px), (max-aspect-ratio: 1/1) {
+  .hero {
+    height: max(100svh, calc(472px + 73vw));
+    min-height: 0;
+  }
+  .wall {
+    align-items: end;
+  }
+  .wall img {
+    width: 165%;
+    max-width: none;
+    height: auto;
+    position: relative;
+    bottom: 8%;
+    left: -61%;
+    mask-image: linear-gradient(transparent, #000 25%, #000 84%, transparent);
+  }
+  .hero:after {
+    background: linear-gradient(0deg, #07080a8c, transparent 24%);
+  }
+  .hero-inner {
+    align-items: flex-start;
+  }
+  .intro {
+    padding-top: clamp(108px, 13svh, 200px);
+  }
+  .headline {
+    font-size: clamp(3.1rem, 8.2vw, 5rem);
+  }
+  .intro p {
+    font-size: 1.06rem;
+    max-width: none;
+    margin-top: 16px;
+  }
+  .scroll {
+    display: none;
+  }
+  .slider-controls {
+    bottom: 4%;
+  }
+  .dock {
+    bottom: 34px;
+  }
+  .model {
+    margin-right: 55px;
+  }
+}
+@media (max-width: 620px) {
+  .hero {
+    height: max(100svh, calc(475px + 76vw));
+  }
+  .intro {
+    padding-top: clamp(96px, 13.2svh, 160px);
+  }
+  .headline {
+    font-size: clamp(2.72rem, 12.9vw, 3.72rem);
+    line-height: 1.03;
+  }
+  .intro p {
+    font-size: 1rem;
+    max-width: 21em;
+  }
+  .wall img {
+    bottom: calc(87px + env(safe-area-inset-bottom));
+    left: -60%;
+    width: 164%;
+  }
+  .slider-controls {
+    bottom: calc(75px + env(safe-area-inset-bottom));
+  }
+  .step {
+    gap: 7px;
+  }
+  .step button {
+    width: 36px;
+    height: 36px;
+  }
+  .step svg {
+    width: 19px;
+  }
+  .track {
+    font-size: 0.72rem;
+    gap: 6px;
+    margin-left: 5px;
+  }
+  .track b {
+    font-size: 0.82rem;
+  }
+  .track span {
+    width: 33px;
+  }
+  .model {
+    margin: 0;
+    padding-right: 9px;
+    border-right-width: 2px;
+  }
+  .model span {
+    font-size: 0.8rem;
+  }
+  .model small {
+    font-size: 0.74rem;
+    margin-top: 3px;
+  }
+  .dock {
+    bottom: 0;
+  }
+}
+@media (max-width: 370px) {
+  .track {
+    display: none;
+  }
+}
+@media (min-width: 851px) and (max-width: 1080px) and (min-aspect-ratio: 1/1) {
+  .intro p {
+    max-width: 17em;
+  }
+  .intro .actions {
+    gap: 8px;
+  }
+  .intro .btn {
+    padding-inline: 13px;
+    font-size: 0.858rem;
+  }
+  .dock {
+    bottom: 10%;
+  }
+}
+@media (min-width: 621px) and (max-aspect-ratio: 1/1) {
+  .hero .glass {
+    background: #14171caa;
+  }
+}
+@media (max-width: 410px) {
+  .headrow {
+    gap: 6px;
+  }
+  .headrow .hotline {
+    padding: 0 8px;
+  }
+  .headrow .identity {
+    gap: 6px;
+  }
+}
+@media (min-width: 621px) and (max-width: 850px) {
+  .hero {
+    height: max(100svh, calc(500px + 73vw));
+  }
+}
