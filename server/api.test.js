@@ -52,12 +52,42 @@ import { cars } from "../src/data/cars.js";
 import { estimate } from "../src/utils/money.js";
 import { existsSync } from "node:fs";
 test("Valid catalogue and gallery", () => {
-  assert.equal(new Set(cars.map((c) => c.id)).size, 9);
+  assert.equal(new Set(cars.map((c) => c.id)).size, cars.length);
+  assert.ok(cars.length >= 10);
   for (const c of cars) {
     assert.ok(Object.keys(c.versions).length >= 2);
     assert.ok(existsSync("public/images/" + c.id + ".webp"));
     for (const img of c.images)
       assert.ok(existsSync("public/images/gallery/" + img + ".webp"));
+  }
+});
+test("Palisade Hybrid is distinct from diesel and supports all Vietnamese trims", async () => {
+  const hybrid = cars.find((c) => c.id === "palisade-hybrid");
+  assert.ok(cars.some((c) => c.id === "palisade" && c.name !== hybrid.name));
+  assert.deepEqual(
+    Object.keys(hybrid.specsByVersion),
+    Object.keys(hybrid.versions),
+  );
+  assert.equal(hybrid.start, Math.min(...Object.values(hybrid.versions)));
+  assert.equal(hybrid.imageLabels.length, hybrid.images.length + 1);
+  assert.equal(Object.keys(hybrid.versions).length, 3);
+  for (const [version, price] of Object.entries(hybrid.versions)) {
+    assert.equal(estimate(price, 0, 0, 0, 0), price);
+    const request = new Request("http://localhost/api/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: crypto.randomUUID(),
+        name: "Khách thử",
+        phone: "0900000000",
+        model: hybrid.name,
+        version,
+        need: "Nhận báo giá",
+        consent: true,
+      }),
+    });
+    const res = await submit(request, (row) => assert.equal(row[4], version));
+    assert.equal(res.status, 201);
   }
 });
 test("Estimate incomplete, zero fees and totals", () => {

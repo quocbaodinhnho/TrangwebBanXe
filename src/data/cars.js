@@ -184,6 +184,74 @@ export const cars = [
     ],
   },
   {
+    id: "palisade-hybrid",
+    name: "Palisade Hybrid 2026",
+    type: "SUV",
+    featured: true,
+    seats: "7 hoặc 8",
+    engine: "2.5 Turbo Hybrid",
+    power: 334,
+    torque: 460,
+    path: "palisade-hybrid",
+    start: 1499000000,
+    versions: {
+      "Prestige (8 chỗ)": 1499000000,
+      "Calligraphy (8 chỗ)": 1689000000,
+      "Calligraphy (7 chỗ)": 1699000000,
+    },
+    specsByVersion: {
+      "Prestige (8 chỗ)": {
+        drive: "Cầu trước (FWD)",
+        length: 5060,
+        wheels: 20,
+        airbags: 6,
+        cabin:
+          "Ghế da, hàng ghế trước chỉnh điện, có sưởi và làm mát. Ghế lái nhớ vị trí.",
+      },
+      "Calligraphy (8 chỗ)": {
+        drive: "Bốn bánh HTRAC",
+        length: 5065,
+        wheels: 21,
+        airbags: 7,
+        cabin:
+          "Ghế da Nappa, ba hàng ghế chỉnh điện. Ghế lái có massage và hàng ghế trước có chế độ ngả thư giãn.",
+      },
+      "Calligraphy (7 chỗ)": {
+        drive: "Bốn bánh HTRAC",
+        length: 5065,
+        wheels: 21,
+        airbags: 7,
+        cabin:
+          "Ghế da Nappa, ba hàng ghế chỉnh điện. Hai hàng ghế đầu có chế độ ngả thư giãn, phù hợp cho những chuyến đi dài.",
+      },
+    },
+    images: [
+      "palisade-hybrid0",
+      "palisade-hybrid1",
+      "palisade-hybrid2",
+      "palisade-hybrid3",
+      "palisade-hybrid4",
+    ],
+    imageLabels: [
+      "Toàn cảnh xe",
+      "Góc trước",
+      "Thân xe",
+      "Khoang lái",
+      "Hàng ghế thứ hai",
+      "Khoang hành lý",
+    ],
+    features: [
+      "Đèn LED Projector, gương gập điện có sấy và cốp điện.",
+      "Điều hòa tự động 3 vùng, hai màn hình 12,3 inch và dàn âm thanh Bose 14 loa.",
+      "Động cơ xăng Smartstream 2.5 T-GDi kết hợp hai mô-tơ điện và hộp số tự động 6 cấp. Pin hybrid 1,65 kWh.",
+      "Camera 360°, kiểm soát hành trình thích ứng, hỗ trợ giữ làn và phòng tránh va chạm phía trước.",
+    ],
+    priceSource:
+      "https://hyundai.thanhcong.vn/htv/tin-cong-ty/hyundai-thanh-cong-viet-nam-chinh-thuc-cong-bo-gia-ban-cua-hyundai-palisade-hybrid-hoan-toan-moi",
+    pricePublished: "16/10/2026",
+    pagesDirectContact: true,
+  },
+  {
     id: "stargazer",
     name: "Stargazer",
     type: "MPV",

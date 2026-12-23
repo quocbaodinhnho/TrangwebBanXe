@@ -20,6 +20,7 @@ export default function Modal({
       className={styleName}
       onKeyDown={onKeyDown}
       onCancel={(e) => {
+        e.stopPropagation();
         e.preventDefault();
         close();
       }}

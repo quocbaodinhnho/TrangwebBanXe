@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { CheckCircle2, LoaderCircle } from "lucide-react";
 import { cars } from "../data/cars";
-import { needs, phone, displayPhone } from "../data/site";
+import { needs, phone, displayPhone, zalo } from "../data/site";
 export default function LeadForm({
   car,
   version = "",
@@ -15,9 +15,10 @@ export default function LeadForm({
   const token = useRef(null);
   const busy = state === "pending";
   const selected = cars.find((c) => c.name === model);
+  const direct = import.meta.env.GITHUB_PAGES && selected?.pagesDirectContact;
   async function send(e) {
     e.preventDefault();
-    if (busy) return;
+    if (busy || direct) return;
     const form = new FormData(e.currentTarget);
     const name = form.get("name").trim();
     const mobile = form
@@ -91,27 +92,31 @@ export default function LeadForm({
       }}
     >
       <fieldset disabled={busy} className="fields">
-        <label>
-          Họ và tên
-          <input
-            name="name"
-            required
-            autoComplete="name"
-            maxLength={80}
-            placeholder="Nhập họ và tên"
-          />
-        </label>
-        <label>
-          Số điện thoại
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            maxLength={18}
-            required
-            placeholder="Nhập số điện thoại"
-          />
-        </label>
+        {!direct && (
+          <>
+            <label>
+              Họ và tên
+              <input
+                name="name"
+                required
+                autoComplete="name"
+                maxLength={80}
+                placeholder="Nhập họ và tên"
+              />
+            </label>
+            <label>
+              Số điện thoại
+              <input
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={18}
+                required
+                placeholder="Nhập số điện thoại"
+              />
+            </label>
+          </>
+        )}
         <label>
           Dòng xe quan tâm
           <select
@@ -134,7 +139,7 @@ export default function LeadForm({
           Phiên bản
           <select
             value={trim}
-            disabled={!selected}
+            disabled={!selected || (lock && direct)}
             onChange={(e) => setTrim(e.target.value)}
           >
             <option value="">Chưa xác định</option>
@@ -144,43 +149,66 @@ export default function LeadForm({
               ))}
           </select>
         </label>
-        <label className="wide">
-          Nhu cầu tư vấn
-          <select name="need" defaultValue={needs[need]}>
-            {needs.map((n) => (
-              <option key={n}>{n}</option>
-            ))}
-          </select>
-        </label>
-        <label className="consent wide">
-          <input type="checkbox" name="consent" required />
-          Tôi đồng ý để Quốc Bảo lưu thông tin và liên hệ tư vấn xe theo yêu cầu
-          của tôi.
-        </label>
-        {error && (
-          <p role="alert" className="wide">
-            {error}
-          </p>
+        {direct ? (
+          <div className="wide direct-contact">
+            <p>Liên hệ Quốc Bảo để nhận báo giá và hẹn lịch lái thử.</p>
+            <div className="actions">
+              <a
+                className="btn red"
+                href={zalo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Nhắn Zalo
+              </a>
+              <a className="btn outline" href={"tel:" + phone}>
+                Gọi {displayPhone}
+              </a>
+            </div>
+          </div>
+        ) : (
+          <>
+            <label className="wide">
+              Nhu cầu tư vấn
+              <select name="need" defaultValue={needs[need]}>
+                {needs.map((n) => (
+                  <option key={n}>{n}</option>
+                ))}
+              </select>
+            </label>
+            <label className="consent wide">
+              <input type="checkbox" name="consent" required />
+              Tôi đồng ý để Quốc Bảo lưu thông tin và liên hệ tư vấn xe theo yêu
+              cầu của tôi.
+            </label>
+            {error && (
+              <p role="alert" className="wide">
+                {error}
+              </p>
+            )}
+            <button className="btn red wide">
+              {busy ? (
+                <>
+                  <LoaderCircle className="animate-spin" />
+                  Đang gửi…
+                </>
+              ) : (
+                "Gửi thông tin"
+              )}
+            </button>
+          </>
         )}
-        <button className="btn red wide">
-          {busy ? (
-            <>
-              <LoaderCircle className="animate-spin" />
-              Đang gửi…
-            </>
-          ) : (
-            "Gửi thông tin"
-          )}
-        </button>
       </fieldset>
-      <details className="privacy">
-        <summary>Cách sử dụng thông tin</summary>
-        <p>
-          Thông tin bạn nhập được lưu trong cơ sở dữ liệu của trang để xử lý yêu
-          cầu tư vấn. Để cập nhật, yêu cầu xóa hoặc ngừng liên hệ, hãy gọi{" "}
-          <a href={"tel:" + phone}>{displayPhone}</a>.
-        </p>
-      </details>
+      {!direct && (
+        <details className="privacy">
+          <summary>Cách sử dụng thông tin</summary>
+          <p>
+            Thông tin bạn nhập được lưu trong cơ sở dữ liệu của trang để xử lý
+            yêu cầu tư vấn. Để cập nhật, yêu cầu xóa hoặc ngừng liên hệ, hãy gọi{" "}
+            <a href={"tel:" + phone}>{displayPhone}</a>.
+          </p>
+        </details>
+      )}
     </form>
   );
 }

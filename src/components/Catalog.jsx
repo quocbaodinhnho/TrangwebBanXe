@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { UsersRound, Gauge, Fuel, Phone } from "lucide-react";
+import { UsersRound, Gauge, Fuel, Phone, ArrowUpRight } from "lucide-react";
+import { imagesBase } from "../utils/images.js";
 import {
   cars,
   baseVersion,
@@ -9,6 +10,55 @@ import {
 } from "../data/cars";
 import { useTilt } from "../hooks/useMotion";
 import { vnd } from "../utils/money";
+// Giữ thứ tự của ba xe ở banner đầu trang, ưu tiên mẫu mới trong danh mục.
+const catalogue = [
+  ...cars.filter((c) => c.featured),
+  ...cars.filter((c) => !c.featured),
+];
+
+function FeaturedCar({ car, detail, consult }) {
+  return (
+    <article id={car.id} className="car-card featured-car">
+      <div className="featured-copy">
+        <div className="kicker">
+          Hyundai · {car.type} {car.seats} chỗ
+        </div>
+        <h3>{car.name}</h3>
+        <div className="featured-specs">
+          <span>{car.engine}</span>
+          <span>{car.power} PS</span>
+          <span>{car.torque} Nm</span>
+        </div>
+        <p>
+          Giá từ <strong>{vnd(car.start)}</strong>
+        </p>
+        <div className="actions">
+          <button className="btn red" onClick={() => detail(car)}>
+            Xem chi tiết
+          </button>
+          <button className="btn glass" onClick={() => consult(car, 1)}>
+            Nhận báo giá
+          </button>
+        </div>
+      </div>
+      <button
+        className="featured-photo"
+        aria-label={"Xem Hyundai " + car.name}
+        onClick={() => detail(car)}
+      >
+        <img
+          src={imagesBase + "gallery/" + car.images[0] + ".webp"}
+          width="1920"
+          height="1080"
+          loading="lazy"
+          alt={"Hyundai " + car.name}
+        />
+        <ArrowUpRight aria-hidden="true" />
+      </button>
+    </article>
+  );
+}
+
 function CarCard({ car, detail, consult }) {
   const tilt = useTilt();
   return (
@@ -92,11 +142,15 @@ export default function Catalog(props) {
         </div>
       </div>
       <div className="catalog">
-        {cars
+        {catalogue
           .filter((car) => filter === "Tất cả" || filter === car.type)
-          .map((car) => (
-            <CarCard key={car.id} car={car} {...props} />
-          ))}
+          .map((car) =>
+            car.featured ? (
+              <FeaturedCar key={car.id} car={car} {...props} />
+            ) : (
+              <CarCard key={car.id} car={car} {...props} />
+            ),
+          )}
       </div>
       <p className="note mt-6">
         Giá khởi điểm theo{" "}

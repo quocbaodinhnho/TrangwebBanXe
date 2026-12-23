@@ -33,3 +33,9 @@ stargazer.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/20260324
 gallery/stargazer0.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/117/blocks/2/20260321/4.png
 gallery/stargazer1.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/117/blocks/8/20260323/canso.png
 gallery/stargazer2.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/117/blocks/2/20260321/DSCF9177.png
+palisade-hybrid.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/20261016/web-palisade.png
+gallery/palisade-hybrid0.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/121/blocks/3/20261008/gallery-01-walking-alongside-pc.png
+gallery/palisade-hybrid1.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/121/blocks/3/20261008/gallery-02-palisade-sideview-pc.png
+gallery/palisade-hybrid2.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/121/blocks/3/20261012/palisade%204.png
+gallery/palisade-hybrid3.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/121/blocks/3/20261012/palisade%206.png
+gallery/palisade-hybrid4.webp https://hyundai-api.thanhcong.vn/storage/uploads/product/121/blocks/3/20261008/gallery-04-standing-by-tailgate-pc.png

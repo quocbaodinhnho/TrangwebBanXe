@@ -2,6 +2,14 @@
 
 Website tư vấn xe bằng React 19, Vite 7, Tailwind CSS 4, GSAP và Lucide. Chạy thử tại máy dùng SQLite. Có kèm API Cloudflare Worker cho môi trường có D1. Trang không tự đăng bài, gửi tin nhắn hay đặt lịch lái thử.
 
+## Palisade Hybrid 2026 trên GitHub Pages
+
+Trong `src/data/cars.js`, tìm `id: "palisade-hybrid"`. Mẫu này tách riêng khỏi Palisade máy dầu. Sửa giá khởi điểm ở `start` và giá từng phiên bản ở `versions`, nhập số nguyên theo đồng Việt Nam. Khi đổi tên phiên bản, đổi cả khóa tương ứng trong `specsByVersion`. Đối chiếu [bảng thông số](https://hyundai.thanhcong.vn/palisade-hybrid?attr=thong-so) và cập nhật ngày cùng liên kết công bố giá khi có thay đổi.
+
+Ảnh xe trong dự toán nằm ở `public/images/palisade-hybrid.webp`. Năm ảnh chi tiết nằm ở `public/images/gallery/palisade-hybrid0.webp` đến `palisade-hybrid4.webp`. Ảnh số 0 cũng được dùng cho thẻ nổi bật. Khi thay ảnh, giữ đúng định dạng WebP, tên tệp và cập nhật mô tả trong `imageLabels` nếu cần. Nguồn ảnh được ghi trong `images.txt`.
+
+Chạy `npm.cmd run build:docs` sau khi sửa mã nguồn hoặc ảnh trên Windows. Đưa cả mã nguồn và thư mục `docs` đã tạo lên nhánh `main`. Trên GitHub Pages, yêu cầu báo giá Palisade Hybrid dùng Zalo và điện thoại. Khi chạy `npm run dev`, mẫu xe này dùng biểu mẫu và SQLite như các xe khác.
+
 ## 1. Mở trong Visual Studio Code
 
 1. Tải tệp ZIP, chọn **Extract All…** trên Windows hoặc nhấp đúp trên macOS.
@@ -38,7 +46,7 @@ src/
   assets/                  logo
   components/              header, hero, thẻ xe, ước tính, ưu đãi, form và hộp thoại
   pages/CarDetail.jsx      chi tiết theo mẫu xe, lightbox và bảng giá
-  data/cars.js             9 mẫu xe, phiên bản, giá bằng VND và thông số
+  data/cars.js             10 mẫu xe, phiên bản, giá bằng VND và thông số
   data/site.js             thông tin Quốc Bảo, liên hệ, nhu cầu và FAQ
   data/offers.js           nội dung và thời hạn ưu đãi
   styles/                  CSS, responsive và hiệu ứng

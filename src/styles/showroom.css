@@ -762,3 +762,227 @@ td button {
     width: 85%;
   }
 }
+
+/* Xe nổi bật trong danh mục */
+.car-card.featured-car {
+  grid-column: 1 / -1;
+  background: #101517;
+  color: white;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  scroll-margin-top: 100px;
+}
+.featured-copy {
+  align-self: center;
+  padding: clamp(30px, 3.4vw, 54px) 12px clamp(30px, 3.4vw, 54px)
+    clamp(25px, 3.5vw, 58px);
+}
+.featured-copy .kicker {
+  font-size: 0.76rem;
+  color: #d1dadd;
+}
+.featured-copy h3 {
+  line-height: 1.1;
+  font-size: clamp(1.8rem, 2.75vw, 2.95rem);
+  text-wrap: balance;
+}
+.featured-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  font-size: clamp(0.8rem, 1.05vw, 1rem);
+  color: #d1dadd;
+  margin: 16px 0 24px;
+}
+.featured-specs span + span {
+  border-left: 1px solid #ffffff44;
+  padding-left: 0.8em;
+  margin-left: 0.8em;
+}
+.featured-copy p {
+  color: #c3cdd1;
+  font-size: 0.95rem;
+}
+.featured-copy strong {
+  color: white;
+  font-size: 1.42rem;
+  margin-left: 5px;
+  letter-spacing: -0.03em;
+}
+.featured-copy .actions {
+  margin-top: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.featured-copy .btn {
+  padding: 0 clamp(16px, 1.75vw, 26px);
+}
+.featured-photo {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+}
+.featured-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  transition: transform 0.45s;
+}
+.featured-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #101517, transparent 19%);
+}
+.featured-photo:hover img {
+  transform: scale(1.025);
+}
+.featured-photo svg {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #101517b3;
+  border: 1px solid #ffffff88;
+}
+.featured-photo:focus-visible {
+  outline-offset: -4px;
+}
+.trim-detail .open-photo,
+.trim-detail .open-photo img {
+  aspect-ratio: 16 / 9;
+}
+.trim-detail .thumbs {
+  gap: 6px;
+}
+.trim-detail .thumbs button {
+  flex: 1;
+  min-width: 0;
+}
+.trim-detail .gallery-caption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 10px;
+}
+.trim-detail .detail-grid {
+  margin-bottom: 24px;
+}
+.trim-details strong {
+  display: block;
+  font-size: 1.38rem;
+  margin: 14px 0 4px;
+  letter-spacing: -0.02em;
+}
+.trim-details dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.89rem;
+  border-bottom: 1px solid var(--line);
+}
+.trim-details dt {
+  color: var(--muted);
+}
+.trim-details dd {
+  font-weight: 600;
+  text-align: right;
+}
+.trim-details p {
+  font-size: 0.92rem;
+  margin: 16px 0 10px;
+}
+.shared-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+  padding: 24px;
+  background: var(--soft);
+  border-radius: 14px;
+  margin-bottom: 30px;
+}
+.shared-features .feature {
+  margin: 0;
+}
+.shared-features h4 {
+  margin-bottom: 4px;
+}
+.direct-contact .actions {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+@media (max-width: 920px) {
+  .car-card.featured-car {
+    grid-template-columns: 1fr 1fr;
+  }
+  .featured-copy .btn {
+    font-size: 0.84rem;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .car-card.featured-car {
+    grid-template-columns: 1fr;
+  }
+  .featured-photo {
+    grid-row: 1;
+    aspect-ratio: 16/9;
+    width: 100%;
+  }
+  .featured-photo::after {
+    background: linear-gradient(0deg, #101517, transparent 25%);
+  }
+  .featured-photo svg {
+    bottom: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 5px;
+  }
+  .featured-copy {
+    padding: 14px 20px 24px;
+  }
+  .featured-copy .kicker {
+    margin-bottom: 11px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+  .featured-copy h3 {
+    font-size: clamp(1.32rem, 6.75vw, 2.1rem);
+  }
+  .featured-copy .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .featured-copy .btn {
+    padding-inline: 5px;
+  }
+  .featured-specs {
+    font-size: clamp(0.74rem, 3.28vw, 0.93rem);
+    margin: 12px 0 16px;
+  }
+  .shared-features {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .trim-details dl div {
+    font-size: 0.82rem;
+  }
+  .trim-detail .kicker {
+    letter-spacing: 0.075em;
+  }
+  .trim-detail .detail-grid {
+    margin-block: 20px;
+    gap: 18px;
+  }
+}
